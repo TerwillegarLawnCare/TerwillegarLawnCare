@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Terwillegar Towne Lawn Care</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green-dark: #1a3d1a;
+    --green-mid: #2d6a2d;
+    --green-light: #e8f4e8;
+    --text-main: #1a2e1a;
+    --text-muted: #4a6a4a;
+    --white: #ffffff;
+    --border: #c5dcc5;
+    --bg-page: #f4faf4;
+  }
+  body { font-family: Georgia, 'Times New Roman', serif; background: var(--bg-page); color: var(--text-main); font-size: 18px; line-height: 1.7; }
+  a { color: inherit; text-decoration: none; }
+
+  header { background: var(--green-dark); color: var(--white); text-align: center; padding: 2rem 1.5rem 1.75rem; }
+  .logo-img { width: 220px; max-width: 80%; filter: brightness(0) invert(1); margin: 0 auto 0.5rem; display: block; }
+  .tagline { font-size: 1rem; color: #a8d8a8; letter-spacing: 0.05em; margin-top: 0.25rem; }
+
+  .hero { background: var(--green-mid); color: var(--white); text-align: center; padding: 3rem 1.5rem; }
+  .hero-headline { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: normal; margin-bottom: 1rem; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 10px; background: var(--white); color: var(--green-dark); font-family: Georgia, serif; font-size: 1.1rem; font-weight: bold; padding: 1rem 2.5rem; border-radius: 4px; margin-top: 1rem; border: 3px solid var(--white); transition: background 0.2s, color 0.2s; }
+  .hero-cta:hover { background: var(--green-dark); color: var(--white); }
+  .hero-sub { margin-top: 1.2rem; font-size: 0.95rem; color: #c8eac8; }
+
+  section { padding: 3rem 1.5rem; max-width: 860px; margin: 0 auto; }
+  .section-label { text-align: center; font-size: 0.85rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem; }
+  .section-title { text-align: center; font-size: clamp(1.4rem, 3vw, 1.9rem); font-weight: normal; color: var(--green-dark); margin-bottom: 2rem; }
+  hr.divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  .services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+  .service-card { background: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 1.75rem 1rem 1.5rem; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .service-icon-wrap { width: 52px; height: 52px; border-radius: 50%; background: var(--green-light); border: 1.5px solid var(--border); display: flex; align-items: center; justify-content: center; margin-bottom: 1rem; flex-shrink: 0; }
+  .service-icon-wrap i { font-size: 24px; color: var(--green-mid); }
+  .service-card h3 { font-size: 0.85rem; font-weight: bold; color: var(--green-dark); margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.06em; line-height: 1.3; }
+  .service-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+
+  .perks-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+  .perk { display: flex; gap: 1rem; align-items: flex-start; }
+  .perk-icon-wrap { width: 40px; height: 40px; border-radius: 50%; background: var(--green-light); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 0.15rem; }
+  .perk-icon-wrap i { font-size: 20px; color: var(--green-mid); }
+  .perk h3 { font-size: 1rem; font-weight: bold; color: var(--green-dark); margin-bottom: 0.2rem; }
+  .perk p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
+
+  .quote-banner { background: var(--green-dark); color: var(--white); text-align: center; padding: 3rem 2rem; }
+  .quote-banner p { font-size: 1rem; color: #a8d8a8; margin-bottom: 0.5rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .phone-link { display: inline-flex; align-items: center; gap: 12px; font-size: clamp(2rem, 8vw, 3.5rem); font-weight: bold; color: var(--white); letter-spacing: 0.05em; margin: 0.5rem 0 1rem; font-family: Georgia, serif; }
+  .phone-link i { font-size: 2rem; }
+  .phone-link:hover { color: #a8d8a8; }
+  .quote-note { font-size: 0.95rem; color: #a8d8a8; }
+
+  .bundle-box { background: var(--green-light); border: 1px solid var(--border); border-left: 5px solid var(--green-mid); padding: 1.5rem 1.75rem; font-size: 0.97rem; color: var(--text-main); margin-top: 2rem; display: flex; align-items: flex-start; gap: 1rem; }
+  .bundle-box i { font-size: 22px; color: var(--green-mid); flex-shrink: 0; margin-top: 2px; }
+  .bundle-box strong { color: var(--green-dark); display: block; font-size: 1.05rem; margin-bottom: 0.3rem; }
+
+  footer { background: var(--green-dark); color: #a8d8a8; text-align: center; padding: 2rem 1.5rem; font-size: 0.9rem; }
+  footer strong { color: var(--white); display: block; font-size: 1rem; margin-bottom: 0.3rem; }
+  .footer-tagline { margin-top: 1rem; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: #7ecf7e; }
+
+  @media (max-width: 600px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+
+<header>
+  <img class="logo-img" src="logo.png" alt="Terwillegar Towne Lawn Care logo" />
+  <p class="tagline">Proudly serving Terwillegar Towne &amp; surrounding areas</p>
+</header>
+
+<div class="hero">
+  <p class="hero-headline">Free on-site quotes — no obligation</p>
+  <a href="tel:5877789354" class="hero-cta">
+    <i class="ti ti-phone" aria-hidden="true"></i>
+    Call or Text: 587-778-9354
+  </a>
+  <p class="hero-sub">Every yard is different. We'll assess your property and provide a free quote.</p>
+</div>
+
+<hr class="divider" />
+
+<section>
+  <p class="section-label">What we do</p>
+  <h2 class="section-title">Our Services</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon-wrap"><i class="ti ti-trending-up" aria-hidden="true"></i></div>
+      <h3>Lawn Mowing</h3>
+      <p>Clean, even cuts every time.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon-wrap"><i class="ti ti-cut" aria-hidden="true"></i></div>
+      <h3>Trimming &amp; Edging</h3>
+      <p>Neat edges, sharp finish.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon-wrap"><i class="ti ti-leaf" aria-hidden="true"></i></div>
+      <h3>Spring &amp; Fall Cleanups</h3>
+      <p>Leaves, debris, and yard waste removed.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon-wrap"><i class="ti ti-shield-check" aria-hidden="true"></i></div>
+      <h3>Pet Waste Removal</h3>
+      <p>Discreet, thorough cleanup for a safe yard.</p>
+    </div>
+  </div>
+  <div class="bundle-box">
+    <i class="ti ti-tag" aria-hidden="true"></i>
+    <div>
+      <strong>Bundle &amp; Save</strong>
+      Ask about our seasonal packages and weekly/bi-weekly plans!
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<section>
+  <p class="section-label">Why choose us</p>
+  <h2 class="section-title">Our Promise to You</h2>
+  <div class="perks-grid">
+    <div class="perk">
+      <div class="perk-icon-wrap"><i class="ti ti-circle-check" aria-hidden="true"></i></div>
+      <div>
+        <h3>Reliable &amp; Dependable</h3>
+        <p>We show up on time and get the job done.</p>
+      </div>
+    </div>
+    <div class="perk">
+      <div class="perk-icon-wrap"><i class="ti ti-home" aria-hidden="true"></i></div>
+      <div>
+        <h3>Local &amp; Community Focused</h3>
+        <p>Proudly supporting Terwillegar Towne.</p>
+      </div>
+    </div>
+    <div class="perk">
+      <div class="perk-icon-wrap"><i class="ti ti-award" aria-hidden="true"></i></div>
+      <div>
+        <h3>Quality Work, Fair Prices</h3>
+        <p>Great results without overpaying.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<div class="quote-banner">
+  <p>Call or text for a free quote</p>
+  <a href="tel:5877789354" class="phone-link">
+    <i class="ti ti-phone" aria-hidden="true"></i>
+    587-778-9354
+  </a>
+  <p class="quote-note">A cleaner yard. A better community.</p>
+</div>
+
+<footer>
+  <strong>Terwillegar Towne Lawn Care</strong>
+  Serving Terwillegar Towne &amp; surrounding areas
+  <p class="footer-tagline">A Cleaner Yard. A Better Community.</p>
+</footer>
+
+</body>
+</html>
